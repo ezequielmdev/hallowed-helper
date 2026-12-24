@@ -82,6 +82,7 @@ import net.runelite.client.util.LinkBrowser;
 public class SepulchreMasterPanel extends PluginPanel
 {
 	private static final String OSRS_WIKI_URL = "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre";
+	private static final String DISCORD_SUPPORT_URL = "https://discord.gg/pm6MeJT55w";
 
 	private static final Color COLOR_BG = ColorScheme.DARK_GRAY_COLOR;
 	private static final Color COLOR_CARD = new Color(36, 36, 42);
@@ -954,6 +955,12 @@ public class SepulchreMasterPanel extends PluginPanel
 		aboutCard.add(createSectionTitle(LocalizationService.t(lang, "about.title"), COLOR_ACCENT));
 		aboutCard.add(createWrapText(LocalizationService.t(lang, "about.dev") + " • 100% Offline (Zero Network IO)", COLOR_CYAN));
 		aboutCard.add(createWrapText(LocalizationService.t(lang, "about.desc"), Color.LIGHT_GRAY));
+		JButton discordBtn = createSmallButton("Discord Support", new Color(88, 101, 242));
+		discordBtn.setAlignmentX(LEFT_ALIGNMENT);
+		discordBtn.addActionListener(e -> LinkBrowser.browse(DISCORD_SUPPORT_URL));
+		aboutCard.add(Box.createVerticalStrut(4));
+		aboutCard.add(discordBtn);
+		aboutCard.add(Box.createVerticalStrut(4));
 		for (ComplianceAuditEntry entry : ComplianceRegistry.getEntries())
 		{
 			String tag = "[" + entry.getStatus().name() + (entry.isImplemented() ? " • ON" : " • OMITTED") + "]";
