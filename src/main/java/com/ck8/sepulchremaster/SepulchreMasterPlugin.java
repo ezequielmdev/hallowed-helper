@@ -14,6 +14,7 @@ import com.ck8.sepulchremaster.progression.ProgressionService;
 import com.ck8.sepulchremaster.routes.RouteLibraryService;
 import com.ck8.sepulchremaster.session.SessionTrackerService;
 import com.ck8.sepulchremaster.tiles.ManualTileManager;
+import com.ck8.sepulchremaster.tiles.ManualTileMinimapOverlay;
 import com.ck8.sepulchremaster.tiles.ManualTileOverlay;
 import com.ck8.sepulchremaster.tiles.MovingObstacleOverlay;
 import com.ck8.sepulchremaster.ui.SepulchreMasterPanel;
@@ -91,6 +92,9 @@ public class SepulchreMasterPlugin extends Plugin
 
 	@Inject
 	private ManualTileOverlay manualTileOverlay;
+
+	@Inject
+	private ManualTileMinimapOverlay manualTileMinimapOverlay;
 
 	@Inject
 	private MovingObstacleOverlay movingObstacleOverlay;
@@ -185,6 +189,7 @@ public class SepulchreMasterPlugin extends Plugin
 
 		clientToolbar.addNavigation(navButton);
 		overlayManager.add(manualTileOverlay);
+		overlayManager.add(manualTileMinimapOverlay);
 		overlayManager.add(movingObstacleOverlay);
 		overlayManager.add(sessionOverlay);
 
@@ -196,6 +201,7 @@ public class SepulchreMasterPlugin extends Plugin
 	{
 		storageService.saveActiveProfile();
 		overlayManager.remove(manualTileOverlay);
+		overlayManager.remove(manualTileMinimapOverlay);
 		overlayManager.remove(movingObstacleOverlay);
 		overlayManager.remove(sessionOverlay);
 		movingObstacleOverlay.clear();

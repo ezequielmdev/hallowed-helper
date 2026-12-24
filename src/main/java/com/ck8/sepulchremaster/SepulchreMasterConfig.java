@@ -114,6 +114,18 @@ public interface SepulchreMasterConfig extends Config
 		return true;
 	}
 
+	@ConfigItem(
+		keyName = "showMinimapTiles",
+		name = "Show Tiles on Minimap",
+		description = "Draw your static Sepulchre tile markers on the minimap",
+		section = tilesSection,
+		position = 1
+	)
+	default boolean showMinimapTiles()
+	{
+		return true;
+	}
+
 	@Alpha
 	@ConfigItem(
 		keyName = "defaultTileColor",
