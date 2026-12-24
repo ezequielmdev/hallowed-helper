@@ -81,6 +81,7 @@ import net.runelite.client.util.LinkBrowser;
  */
 public class SepulchreMasterPanel extends PluginPanel
 {
+	private static final String PLUGIN_VERSION = "1.0.1";
 	private static final String OSRS_WIKI_URL = "https://oldschool.runescape.wiki/w/Hallowed_Sepulchre";
 	private static final String DISCORD_SUPPORT_URL = "https://discord.gg/pm6MeJT55w";
 
@@ -952,8 +953,8 @@ public class SepulchreMasterPanel extends PluginPanel
 
 		// Compact About & Compliance Summary
 		JPanel aboutCard = createCard();
-		aboutCard.add(createSectionTitle(LocalizationService.t(lang, "about.title"), COLOR_ACCENT));
-		aboutCard.add(createWrapText(LocalizationService.t(lang, "about.dev") + " • 100% Offline (Zero Network IO)", COLOR_CYAN));
+		aboutCard.add(createSectionTitle(LocalizationService.t(lang, "about.title") + " v" + PLUGIN_VERSION, COLOR_ACCENT));
+		aboutCard.add(createWrapText(LocalizationService.t(lang, "about.dev") + " • v" + PLUGIN_VERSION + " • 100% Offline", COLOR_CYAN));
 		aboutCard.add(createWrapText(LocalizationService.t(lang, "about.desc"), Color.LIGHT_GRAY));
 		JButton discordBtn = createSmallButton("Discord Support", new Color(88, 101, 242));
 		discordBtn.setAlignmentX(LEFT_ALIGNMENT);
