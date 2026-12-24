@@ -128,6 +128,7 @@ public class SepulchreMasterPlugin extends Plugin
 
 	private SepulchreMasterPanel panel;
 	private NavigationButton navButton;
+	private boolean navButtonAdded = false;
 
 	private int lastAgilityXp = -1;
 	private int lastHp = -1;
@@ -187,7 +188,7 @@ public class SepulchreMasterPlugin extends Plugin
 			.panel(panel)
 			.build();
 
-		clientToolbar.addNavigation(navButton);
+		syncSidePanelVisibility();
 		overlayManager.add(manualTileOverlay);
 		overlayManager.add(manualTileMinimapOverlay);
 		overlayManager.add(movingObstacleOverlay);
@@ -205,11 +206,12 @@ public class SepulchreMasterPlugin extends Plugin
 		overlayManager.remove(movingObstacleOverlay);
 		overlayManager.remove(sessionOverlay);
 		movingObstacleOverlay.clear();
-		if (navButton != null)
+		if (navButton != null && navButtonAdded)
 		{
 			clientToolbar.removeNavigation(navButton);
-			navButton = null;
+			navButtonAdded = false;
 		}
+		navButton = null;
 		floorDetectionService.reset();
 		lastAgilityXp = -1;
 		lastHp = -1;
@@ -243,9 +245,38 @@ public class SepulchreMasterPlugin extends Plugin
 	@Subscribe
 	public void onConfigChanged(ConfigChanged event)
 	{
-		if (SepulchreMasterConfig.GROUP.equals(event.getGroup()) && panel != null)
+		if (!SepulchreMasterConfig.GROUP.equals(event.getGroup()))
+		{
+			return;
+		}
+		if ("hideSidePanel".equals(event.getKey()))
+		{
+			syncSidePanelVisibility();
+		}
+		if (panel != null)
 		{
 			SwingUtilities.invokeLater(panel::refreshAll);
+		}
+	}
+
+	private void syncSidePanelVisibility()
+	{
+		if (navButton == null)
+		{
+			return;
+		}
+		if (config.hideSidePanel())
+		{
+			if (navButtonAdded)
+			{
+				clientToolbar.removeNavigation(navButton);
+				navButtonAdded = false;
+			}
+		}
+		else if (!navButtonAdded)
+		{
+			clientToolbar.addNavigation(navButton);
+			navButtonAdded = true;
 		}
 	}
 

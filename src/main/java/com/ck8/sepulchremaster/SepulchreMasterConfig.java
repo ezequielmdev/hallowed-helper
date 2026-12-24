@@ -103,6 +103,18 @@ public interface SepulchreMasterConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "hideSidePanel",
+		name = "Hide Side Panel",
+		description = "Hide the Hallowed Helper icon from the RuneLite sidebar while keeping all overlays active",
+		section = generalSection,
+		position = 5
+	)
+	default boolean hideSidePanel()
+	{
+		return false;
+	}
+
+	@ConfigItem(
 		keyName = "showManualTiles",
 		name = "Render Manual Tile Markers",
 		description = "Render your own manually created static tile markers in Sepulchre instances",
