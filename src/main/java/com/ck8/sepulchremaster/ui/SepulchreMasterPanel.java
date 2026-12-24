@@ -536,10 +536,25 @@ public class SepulchreMasterPanel extends PluginPanel
 		BufferedImage mapImg = ImageUtil.loadImageResource(SepulchreMasterPanel.class, data.getFloor().getStaticMapResource());
 		if (mapImg != null)
 		{
-			Image scaled = mapImg.getScaledInstance(198, 122, Image.SCALE_SMOOTH);
+			Image scaled = mapImg.getScaledInstance(198, 129, Image.SCALE_SMOOTH);
 			JLabel imgLabel = new JLabel(new ImageIcon(scaled));
 			imgLabel.setAlignmentX(LEFT_ALIGNMENT);
 			imgLabel.setBorder(BorderFactory.createLineBorder(COLOR_CARD_BORDER));
+			imgLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+			imgLabel.setToolTipText(lang == PluginLanguage.PT_BR ? "Clique para ampliar o mapa" : "Click to zoom map");
+			imgLabel.addMouseListener(new java.awt.event.MouseAdapter()
+			{
+				@Override
+				public void mouseClicked(java.awt.event.MouseEvent e)
+				{
+					JOptionPane.showMessageDialog(
+						SepulchreMasterPanel.this,
+						new JLabel(new ImageIcon(mapImg)),
+						data.getFloor().getDisplayName(),
+						JOptionPane.PLAIN_MESSAGE
+					);
+				}
+			});
 			mapCard.add(imgLabel);
 		}
 		mapCard.add(createWrapText(LocalizationService.t(lang, "guide.static_notice"), Color.GRAY));
